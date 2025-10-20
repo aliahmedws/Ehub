@@ -1,0 +1,432 @@
+<abp-page [title]="'::Menu:Staffs' | abpLocalization">
+  <abp-page-toolbar-container class="col">
+    <div class="text-end">
+      <button id="create" class="btn btn-outline-primary btn-sm" type="button" (click)="createStaff()">
+        <i class="fa fa-plus me-1"></i> {{ '::NewStaff' | abpLocalization }}
+      </button>
+    </div>
+  </abp-page-toolbar-container>
+
+  <!-- Search + Filters -->
+  <div class="card">
+    <div class="card-body">
+      <div class="row align-items-center">
+        <div class="col-10">
+          <div class="input-group">
+            <input
+              type="text"
+              class="form-control"
+              [placeholder]="'::SearchHere' | abpLocalization"
+              [(ngModel)]="filters.filter"
+            />
+            <button type="button" class="btn btn-primary" (click)="list.get()">
+              <i class="fa fa-search"></i>
+            </button>
+          </div>
+        </div>
+        <div class="col-2 text-end">
+          <button class="btn btn-outline-primary w-100" (click)="showFilter = !showFilter">
+            {{ '::Filters' | abpLocalization }}
+            <i class="fas" [ngClass]="showFilter ? 'fa-angle-up' : 'fa-angle-down'"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Panel -->
+      <div *ngIf="showFilter" class="mt-2">
+        <div class="row g-2">
+          <div class="col-sm-2">
+            <label>{{ '::FirstName' | abpLocalization }}</label>
+            <input class="form-control form-control-sm" [(ngModel)]="filters.firstName" />
+          </div>
+          <div class="col-sm-2">
+            <label>{{ '::LastName' | abpLocalization }}</label>
+            <input class="form-control form-control-sm" [(ngModel)]="filters.lastName" />
+          </div>
+          <div class="col-sm-2">
+            <label>{{ '::Department' | abpLocalization }}</label>
+            <nz-select [(ngModel)]="filters.department" nzAllowClear nzShowSearch nzSize="large" class="form-control">
+              <nz-option
+                *ngFor="let d of departments"
+                [nzValue]="d.value"
+                [nzLabel]="'::Enum:Department.' + d.value | abpLocalization"
+              ></nz-option>
+            </nz-select>
+          </div>
+          <div class="col-sm-2">
+            <label>{{ '::JobStatus' | abpLocalization }}</label>
+            <nz-select [(ngModel)]="filters.jobStatus" nzAllowClear nzShowSearch nzSize="large" class="form-control">
+              <nz-option
+                *ngFor="let j of statuses"
+                [nzValue]="j.value"
+                [nzLabel]="'::Enum:JobStatus.' + j.value | abpLocalization"
+              ></nz-option>
+            </nz-select>
+          </div>
+
+          <div class="col-sm-auto d-flex align-items-end mt-2 gap-1">
+            <button type="button" class="btn btn-sm btn-outline-primary" (click)="clearFilters()">
+              <i class="fas fa-undo"></i> {{ '::Reset' | abpLocalization }}
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" (click)="list.get()">
+              <i class="fa fa-filter"></i> {{ '::Apply' | abpLocalization }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="card mt-2">
+    <div class="card-body">
+      <ngx-datatable [rows]="staffs.items" [count]="staffs.totalCount" [list]="list" default>
+        <ngx-datatable-column [name]="'::Actions' | abpLocalization" [maxWidth]="150" [sortable]="false">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            <div ngbDropdown container="body" class="d-inline-block">
+              <button class="btn btn-primary btn-sm dropdown-toggle" ngbDropdownToggle>
+                <i class="fa fa-cog me-1"></i>{{ '::Actions' | abpLocalization }}
+              </button>
+              <div ngbDropdownMenu>
+                <button ngbDropdownItem (click)="editStaff(row.id)">
+                  {{ '::Edit' | abpLocalization }}
+                </button>
+                <button ngbDropdownItem (click)="delete(row.id)">
+                  {{ '::Delete' | abpLocalization }}
+                </button>
+                <button ngbDropdownItem (click)="viewStaffDetails(row.id)">
+                  {{ '::ViewDetails' | abpLocalization }}
+                </button>
+                <button ngbDropdownItem (click)="openWhatsApp(row.phoneNo)">
+                  {{ '::MessageOnWhatsApp' | abpLocalization }}
+                </button>
+              </div>
+            </div>
+          </ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column [name]="'::EmployeeCode' | abpLocalization" prop="employeeCode"></ngx-datatable-column>
+        <ngx-datatable-column [name]="'::FirstName' | abpLocalization" prop="firstName"></ngx-datatable-column>
+        <ngx-datatable-column [name]="'::LastName' | abpLocalization" prop="lastName"></ngx-datatable-column>
+        <ngx-datatable-column [name]="'::Department' | abpLocalization" prop="department">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            {{ '::Enum:Department.' + row.department | abpLocalization }}
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column [name]="'::Designation' | abpLocalization" prop="designation"></ngx-datatable-column>
+        <ngx-datatable-column [name]="'::EmploymentType' | abpLocalization" prop="employmentType">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            {{ '::Enum:EmploymentType.' + row.employmentType | abpLocalization }}
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column [name]="'::JobStatus' | abpLocalization" prop="jobStatus">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            {{ '::Enum:JobStatus.' + row.jobStatus | abpLocalization }}
+          </ng-template>
+        </ngx-datatable-column>
+        <ngx-datatable-column [name]="'::JoiningDate' | abpLocalization" prop="joiningDate">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            {{ row.joiningDate | date: 'yyyy-MM-dd' }}
+          </ng-template>
+        </ngx-datatable-column>
+      </ngx-datatable>
+    </div>
+  </div>
+</abp-page>
+
+<!-- Staff Modal -->
+<abp-modal [(visible)]="isModalOpen" size="xL">
+  <ng-template #abpHeader>
+    <h3>{{ (selectedStaff.id ? '::EditStaff' : '::NewStaff') | abpLocalization }}</h3>
+  </ng-template>
+
+  <ng-template #abpBody>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="row g-2">
+
+        <!-- Personal Info -->
+        <div class="mb-2">
+          <label class="form-label d-block">
+            {{ '::StaffOfName' | abpLocalization }} <span class="text-danger">*</span>
+          </label>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <input class="form-control" formControlName="firstName" />
+              <small class="form-text text-muted">{{ '::FirstName' | abpLocalization }}</small>
+            </div>
+            <div class="col-md-6">
+              <input class="form-control" formControlName="lastName" />
+              <small class="form-text text-muted">{{ '::LastName' | abpLocalization }}</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 mt-1">
+          <label class="form-label d-block">{{ '::PhoneNo' | abpLocalization }} <span class="text-danger">*</span></label>
+          <input class="form-control" formControlName="phoneNo" />
+          <small class="form-text text-muted">{{ '::OfficialCommunication' | abpLocalization }}</small>
+        </div>
+
+        <div class="col-md-6 mt-1">
+          <label class="form-label d-block">{{ '::Email' | abpLocalization }}</label>
+          <input class="form-control" formControlName="email" />
+          <small class="form-text text-muted">{{ '::example@example.com' | abpLocalization }}</small>
+        </div>
+
+        <div class="col-md-6 mt-1">
+          <label class="form-label d-block">{{ '::DOB' | abpLocalization }} <span class="text-danger">*</span></label>
+          <input type="date" class="form-control" formControlName="dob" />
+          <small class="form-text text-muted">{{ '::SelectValidDateOfBirth' | abpLocalization }}</small>
+        </div>
+
+        <div class="col-md-6 mt-1">
+          <label class="form-label d-block">{{ '::LanguageKnown' | abpLocalization }}</label>
+          <input class="form-control" formControlName="languageKnown" />
+          <small class="form-text text-muted">{{ '::LanguagesSpoken' | abpLocalization }}</small>
+        </div>
+
+        <div class="col-md-12 mt-1">
+          <label class="form-label d-block">{{ '::Gender' | abpLocalization }} <span class="text-danger">*</span></label>
+          <nz-select formControlName="gender" class="form-control" nzAllowClear nzShowSearch nzSize="large">
+            <nz-option *ngFor="let g of genders" [nzValue]="g.value"
+              [nzLabel]="'::Enum:Gender.' + g.value | abpLocalization"></nz-option>
+          </nz-select>
+          <small class="form-text text-muted">{{ '::Selectyourgenderasmentionedonfficialdocuments.' | abpLocalization }}</small>
+        </div>
+
+        <div class="col-md-12 mt-1">
+          <label class="form-label d-block">{{ '::Nationality' | abpLocalization }} <span class="text-danger">*</span></label>
+          <nz-select formControlName="nationality" class="form-control" nzAllowClear nzShowSearch nzSize="large">
+            <nz-option *ngFor="let n of nationalities" [nzValue]="n.value"
+              [nzLabel]="'::Enum:Nationality.' + n.value | abpLocalization"></nz-option>
+          </nz-select>
+          <small class="form-text text-muted">{{ '::Chooseyournationalityfromthelist.' | abpLocalization }}</small>
+        </div>
+
+        <div class="col-md-12 mt-1">
+          <label class="form-label d-block">{{ '::RelationshipStatus' | abpLocalization }} <span class="text-danger">*</span></label>
+          <nz-select formControlName="relationshipStatus" class="form-control" nzAllowClear nzShowSearch nzSize="large">
+            <nz-option *ngFor="let r of relationships" [nzValue]="r.value"
+              [nzLabel]="'::Enum:RelationshipStatus.' + r.value | abpLocalization"></nz-option>
+          </nz-select>
+          <small class="form-text text-muted">{{ '::Specifyyourcurrentmaritalorrelationshipstatus.' | abpLocalization }}</small>
+        </div>
+
+        <div class="col-md-12 mt-1">
+          <label class="form-label d-block">{{ '::DisabilityStatus' | abpLocalization }} <span class="text-danger">*</span></label>
+          <nz-select formControlName="disabilityStatus" class="form-control" nzAllowClear nzShowSearch nzSize="large">
+            <nz-option *ngFor="let d of disabilities" [nzValue]="d.value"
+              [nzLabel]="'::Enum:DisabilityStatus.' + d.value | abpLocalization"></nz-option>
+          </nz-select>
+          <small class="form-text text-muted">{{ '::IndicateifyouhaveanydisabilityorselectNone' | abpLocalization }}</small>
+        </div>
+
+        <!-- <div class="col-md-12 mt-1">
+          <label class="form-label d-block">{{ '::MaritalStatus' | abpLocalization }} <span class="text-danger">*</span></label>
+          <nz-select formControlName="maritalStatus" class="form-control" nzAllowClear nzShowSearch nzSize="large">
+            <nz-option *ngFor="let m of maritalStatus" [nzValue]="m.value"
+              [nzLabel]="'::Enum:RelationshipStatus.' + m.value | abpLocalization"></nz-option>
+          </nz-select>
+          <small class="form-text text-muted">{{ '::SelectMaritalStatus' | abpLocalization }}</small> -->
+        <!-- </div>  -->
+
+
+        <hr />
+
+        <!-- Address -->
+        <div class="col-md-12">
+          <label class="form-label d-block">{{ '::HomeAddress' | abpLocalization }} <span class="text-danger">*</span></label>
+          <div class="mt-1">
+            <input class="form-control" formControlName="streetAddress" />
+            <small class="form-text text-muted">{{ '::StreetAddress' | abpLocalization }} <span class="text-danger">*</span></small>
+          </div>
+          <div class="mt-1">
+            <input class="form-control" formControlName="streetAddressLine2" />
+            <small class="form-text text-muted">{{ '::StreetAddressLine2' | abpLocalization }}</small>
+          </div>
+
+          <div class="row mt-1">
+            <div class="col-md-6">
+              <nz-select formControlName="city" class="form-control" nzAllowClear nzShowSearch nzSize="large">
+                <nz-option *ngFor="let c of cities" [nzValue]="c.value"
+                  [nzLabel]="'::Enum:City.' + c.value | abpLocalization"></nz-option>
+              </nz-select>
+              <small class="form-text text-muted">{{ '::City' | abpLocalization }} <span class="text-danger">*</span></small>
+            </div>
+            <div class="col-md-6">
+              <nz-select formControlName="province" class="form-control" nzAllowClear nzShowSearch nzSize="large">
+                <nz-option *ngFor="let p of provinces" [nzValue]="p.value"
+                  [nzLabel]="'::Enum:Province.' + p.value | abpLocalization"></nz-option>
+              </nz-select>
+              <small class="form-text text-muted">{{ '::Province' | abpLocalization }} <span class="text-danger">*</span></small>
+            </div>
+          </div>
+
+          <div class="mt-1">
+            <input class="form-control" formControlName="zipCode" />
+            <small class="form-text text-muted">{{ '::Postal/ZipCode' | abpLocalization }} <span class="text-danger">*</span></small>
+          </div>
+        </div>
+
+        <hr />
+
+        <!-- Job Details -->
+        <div class="col-md-12">
+          <h5 class="mb-2">{{ '::EmploymentDetails' | abpLocalization }}</h5>
+          <hr class="mt-0 mb-3" />
+        </div>
+
+        <div class="col-md-12">
+          <label class="form-label">{{ '::Designation' | abpLocalization }}</label>
+          <input class="form-control" formControlName="designation" />
+          <small class="form-text text-muted">{{ '::Enterthestaffmember’sofficialjobtitle.' | abpLocalization }}</small>
+        </div>
+
+        <div class="col-md-12">
+          <label class="form-label">{{ '::Department' | abpLocalization }} <span class="text-danger">*</span></label>
+          <nz-select formControlName="department" class="form-control" nzAllowClear nzShowSearch nzSize="large">
+            <nz-option *ngFor="let d of departments" [nzValue]="d.value"
+              [nzLabel]="'::Enum:Department.' + d.value | abpLocalization"></nz-option>
+          </nz-select>
+          <small class="form-text text-muted">{{ '::Selectthedepartmentthestaffmemberbelongsto.' | abpLocalization }}</small>
+        </div>
+
+        <div class="col-md-12">
+          <label class="form-label">{{ '::EmploymentType' | abpLocalization }} <span class="text-danger">*</span></label>
+          <nz-select formControlName="employmentType" class="form-control" nzAllowClear nzShowSearch nzSize="large">
+            <nz-option *ngFor="let e of employments" [nzValue]="e.value"
+              [nzLabel]="'::Enum:EmploymentType.' + e.value | abpLocalization"></nz-option>
+          </nz-select>
+          <small class="form-text text-muted">{{ '::Choosewhetherthepositionisfull-time,part-time,orcontractual.' | abpLocalization }}</small>
+        </div>
+
+        <div class="col-md-12">
+          <label class="form-label">{{ '::JobStatus' | abpLocalization }}</label>
+          <nz-select formControlName="jobStatus" class="form-control" nzAllowClear nzShowSearch nzSize="large">
+            <nz-option *ngFor="let j of statuses" [nzValue]="j.value"
+              [nzLabel]="'::Enum:JobStatus.' + j.value | abpLocalization"></nz-option>
+          </nz-select>
+          <small class="form-text text-muted">{{ '::Selectthecurrentemploymentstatus.' | abpLocalization }}</small>
+        </div>
+
+        <div class="col-md-12">
+          <label class="form-label">{{ '::WorkShift' | abpLocalization }}</label>
+          <nz-select formControlName="workShift" class="form-control" nzAllowClear nzShowSearch nzSize="large">
+            <nz-option *ngFor="let s of shifts" [nzValue]="s.value"
+              [nzLabel]="'::Enum:Shift.' + s.value | abpLocalization"></nz-option>
+          </nz-select>
+          <small class="form-text text-muted">{{ '::Specifythestaffmember’sworkingshiftortiming.' | abpLocalization }}</small>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">{{ '::JoiningDate' | abpLocalization }}</label>
+          <input type="date" class="form-control" formControlName="joiningDate" />
+          <small class="form-text text-muted">{{ '::DateOfJoining' | abpLocalization }} <span class="text-danger">*</span></small>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">{{ '::Salary' | abpLocalization }}</label>
+          <input type="number" class="form-control" formControlName="salary" />
+          <small class="form-text text-muted">{{ '::MonthlyOrAnnualSalary' | abpLocalization }}</small>
+        </div>
+       
+        <div class="col-md-6">
+          <label class="form-label">{{ '::ContractStartDate' | abpLocalization }}</label>
+          <input type="date" class="form-control" formControlName="contractStartDate" />
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">{{ '::ContractEndDate' | abpLocalization }}</label>
+          <input type="date" class="form-control" formControlName="contractEndDate" />
+        </div>
+
+         <div class="col-md-12">
+          <label class="form-label">{{ '::ReportingManager' | abpLocalization }}</label>
+          <input class="form-control" formControlName="reportingManager" />
+          <small class="form-text text-muted">{{ '::SupervisorNameOrID' | abpLocalization }}</small>
+        </div>
+
+        <div class="col-md-12 mt-1">
+          <label class="form-label">{{ '::Remarks' | abpLocalization }}</label>
+          <textarea class="form-control" rows="4" formControlName="remarks"></textarea>
+          <small class="form-text text-muted">{{ '::AdditionalNotesOrComments' | abpLocalization }}</small>
+        </div>
+      </div>
+    </form>
+  </ng-template>
+
+  <ng-template #abpFooter>
+    <button type="button" class="btn btn-secondary" (click)="isModalOpen = false">
+      {{ '::Cancel' | abpLocalization }}
+    </button>
+    <button type="submit" class="btn btn-primary" (click)="save()" [disabled]="form?.invalid">
+      <i class="fas fa-check"></i> {{ '::Save' | abpLocalization }}
+    </button>
+  </ng-template>
+</abp-modal>
+
+
+<!-- View Staff Details Modal -->
+<abp-modal [(visible)]="isViewModalOpen" size="xL">
+  <ng-template #abpHeader>
+    <h3><i class="fa fa-id-card me-2 text-primary"></i>{{ '::StaffDetails' | abpLocalization }}</h3>
+  </ng-template>
+
+  <ng-template #abpBody>
+    <div class="p-3">
+      <!-- Personal -->
+      <h5 class="fw-bold text-primary mb-2"><i class="fa fa-user me-1"></i> {{ '::PersonalInformation' | abpLocalization }}</h5>
+      <div class="row mb-3">
+        <div class="col-md-12"><strong>{{ '::EmployeeCode' | abpLocalization }}:</strong> {{ selectedStaff.employeeCode }}</div>
+        <div class="col-md-12"><strong>{{ '::FullName' | abpLocalization }}:</strong> {{ selectedStaff.firstName }} {{ selectedStaff.lastName }}</div>
+        <div class="col-md-12"><strong>{{ '::Gender' | abpLocalization }}:</strong> {{ '::Enum:Gender.' + selectedStaff.gender | abpLocalization }}</div>
+        <div class="col-md-12"><strong>{{ '::DOB' | abpLocalization }}:</strong> {{ selectedStaff.dob | date:'yyyy-MM-dd' }}</div>
+        <div class="col-md-12"><strong>{{ '::PhoneNo' | abpLocalization }}:</strong> {{ selectedStaff.phoneNo }}</div>
+        <div class="col-md-12"><strong>{{ '::Email' | abpLocalization }}:</strong> {{ selectedStaff.email }}</div>
+      </div>
+
+      <hr />
+
+      <!-- Address -->
+      <h5 class="fw-bold text-primary mb-2"><i class="fa fa-home me-1"></i> {{ '::AddressInformation' | abpLocalization }}</h5>
+      <div class="row mb-3">
+        <div class="col-md-12"><strong>{{ '::StreetAddress' | abpLocalization }}:</strong> {{ selectedStaff.streetAddress }}</div>
+        <div class="col-md-12"><strong>{{ '::StreetAddressLine2' | abpLocalization }}:</strong> {{ selectedStaff.streetAddressLine2 }}</div>
+        <div class="col-md-12"><strong>{{ '::City' | abpLocalization }}:</strong> {{ '::Enum:City.' + selectedStaff.city | abpLocalization }}</div>
+        <div class="col-md-12"><strong>{{ '::Province' | abpLocalization }}:</strong> {{ '::Enum:Province.' + selectedStaff.province | abpLocalization }}</div>
+        <div class="col-md-12"><strong>{{ '::ZipCode' | abpLocalization }}:</strong> {{ selectedStaff.zipCode }}</div>
+      </div>
+
+      <hr />
+
+      <!-- Job -->
+      <h5 class="fw-bold text-primary mb-2"><i class="fa fa-briefcase me-1"></i> {{ '::JobInformation' | abpLocalization }}</h5>
+      <div class="row mb-3">
+        <div class="col-md-12"><strong>{{ '::Designation' | abpLocalization }}:</strong> {{ selectedStaff.designation }}</div>
+        <div class="col-md-12"><strong>{{ '::Department' | abpLocalization }}:</strong> {{ '::Enum:Department.' + selectedStaff.department | abpLocalization }}</div>
+        <div class="col-md-12"><strong>{{ '::EmploymentType' | abpLocalization }}:</strong> {{ '::Enum:EmploymentType.' + selectedStaff.employmentType | abpLocalization }}</div>
+        <div class="col-md-12"><strong>{{ '::JobStatus' | abpLocalization }}:</strong> {{ '::Enum:JobStatus.' + selectedStaff.jobStatus | abpLocalization }}</div>
+        <div class="col-md-12"><strong>{{ '::JoiningDate' | abpLocalization }}:</strong> {{ selectedStaff.joiningDate | date:'yyyy-MM-dd' }}</div>
+        <div class="col-md-12"><strong>{{ '::Salary' | abpLocalization }}:</strong> {{ selectedStaff.salary | number:'1.0-2' }}</div>
+        <div class="col-md-12"><strong>{{ '::ReportingManager' | abpLocalization }}:</strong> {{ selectedStaff.reportingManager }}</div>
+        <div class="col-md-12"><strong>{{ '::WorkShift' | abpLocalization }}:</strong> {{ '::Enum:Shift.' + selectedStaff.workShift | abpLocalization }}</div>
+        <div class="col-md-12"><strong>{{ '::ContractStartDate' | abpLocalization }}:</strong> {{ selectedStaff.contractStartDate | date:'yyyy-MM-dd' }}</div>
+        <div class="col-md-12"><strong>{{ '::ContractEndDate' | abpLocalization }}:</strong> {{ selectedStaff.contractEndDate | date:'yyyy-MM-dd' }}</div>
+      </div>
+
+      <hr />
+
+      <!-- Remarks -->
+      <h5 class="fw-bold text-primary mb-2"><i class="fa fa-sticky-note me-1"></i> {{ '::Remarks' | abpLocalization }}</h5>
+      <div class="row mb-2">
+        <div class="col-md-12">{{ selectedStaff.remarks }}</div>
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template #abpFooter>
+    <button type="button" class="btn btn-secondary" (click)="isViewModalOpen = false">
+      {{ '::Close' | abpLocalization }}
+    </button>
+  </ng-template>
+</abp-modal>

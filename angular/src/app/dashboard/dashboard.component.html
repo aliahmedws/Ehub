@@ -1,0 +1,202 @@
+<div class="school-dashboard">
+  <!-- KPI Tiles -->
+  <section class="kpi-row">
+    <div class="kpi-tile">
+      <div class="kpi-icon" style="background: var(--purple-100); color: var(--accent-purple);">
+        <i class="i-school"></i>
+      </div>
+      <div class="kpi-meta">
+        <span class="kpi-label">Schools</span>
+        <span class="kpi-value">6000</span>
+      </div>
+    </div>
+
+    <div class="kpi-tile">
+      <div class="kpi-icon" style="background: var(--purple-100); color: var(--accent-purple);">
+        <i class="i-students"></i>
+      </div>
+      <div class="kpi-meta">
+        <span class="kpi-label">Students</span>
+        <span class="kpi-value">25000</span>
+      </div>
+    </div>
+
+    <div class="kpi-tile">
+      <div class="kpi-icon" style="background: var(--yellow-100); color: var(--accent-yellow);">
+        <i class="i-teachers"></i>
+      </div>
+      <div class="kpi-meta">
+        <span class="kpi-label">Teachers</span>
+        <span class="kpi-value">3500</span>
+      </div>
+    </div>
+
+    <div class="kpi-tile">
+      <div class="kpi-icon" style="background: var(--green-100); color: var(--accent-green);">
+        <i class="i-parents"></i>
+      </div>
+      <div class="kpi-meta">
+        <span class="kpi-label">Parents</span>
+        <span class="kpi-value">11020</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Grid -->
+  <section class="grid">
+    <!-- Left column -->
+    <div class="col">
+      <!-- Calendar & Attendance -->
+      <div class="card">
+        <div class="card-head">
+          <h3>Calender & Attendance</h3>
+          <div class="nav-arrows">
+            <button aria-label="prev">&larr;</button>
+            <span class="month-title">10 February, 2024</span>
+            <button aria-label="next">&rarr;</button>
+          </div>
+        </div>
+
+        <div class="calendar">
+          <div class="weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="days">
+            <!-- Example grid: add your dates dynamically -->
+            <button class="day muted">29</button>
+            <button class="day muted">30</button>
+            <button class="day">01</button>
+            <button class="day">02</button>
+            <button class="day">03</button>
+            <button class="day">04</button>
+            <button class="day">05</button>
+
+            <button class="day">06</button>
+            <button class="day">07</button>
+            <button class="day">08</button>
+            <button class="day is-dot">09</button>
+            <button class="day">10</button>
+            <button class="day">11</button>
+            <button class="day">12</button>
+
+            <button class="day">13</button>
+            <button class="day">14</button>
+            <button class="day">15</button>
+            <button class="day">16</button>
+            <button class="day is-gold">17</button>
+            <button class="day">18</button>
+            <button class="day">19</button>
+
+            <button class="day">20</button>
+            <button class="day">21</button>
+            <button class="day is-range-start">22</button>
+            <button class="day is-range">23</button>
+            <button class="day is-range">24</button>
+            <button class="day is-range-end">25</button>
+            <button class="day">26</button>
+
+            <button class="day muted">27</button>
+            <button class="day muted">28</button>
+            <button class="day muted">01</button>
+            <button class="day muted">02</button>
+            <button class="day muted">03</button>
+            <button class="day muted">04</button>
+            <button class="day muted">05</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar & Attendance list -->
+      <div class="card">
+        <div class="card-head">
+          <h3>Calender & Attendance</h3>
+          <button class="btn-ghost">View All</button>
+        </div>
+
+        <div class="news-item">
+          <h4>Compete Public School System</h4>
+          <span class="date">02 Oct, 2023</span>
+          <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry...</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="news-item">
+          <h4>Pride Public School Systems</h4>
+          <span class="date">02 Oct, 2023</span>
+          <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column -->
+    <div class="col">
+      <!-- School Performance -->
+      <div class="card">
+        <div class="card-head">
+          <h3>School Performance</h3>
+          <span class="hint">All the data in percentage (%)</span>
+        </div>
+
+        <ul class="legend">
+          <li><span class="dot" style="background: var(--accent-purple)"></span>Govt. School Performance</li>
+          <li><span class="dot" style="background: var(--accent-yellow)"></span>Private School Performance</li>
+          <li><span class="dot" style="background: var(--accent-green)"></span>Average School Performance</li>
+        </ul>
+
+        <!-- Placeholder for chart library -->
+        <div class="bar-chart">
+          <div class="bar purple" style="height: 86%"></div>
+          <div class="bar yellow" style="height: 62%"></div>
+          <div class="bar green"  style="height: 78%"></div>
+        </div>
+      </div>
+
+      <!-- Top Scorer -->
+      <div class="card">
+        <div class="card-head">
+          <h3>Top Scorer</h3>
+          <div class="select-pill">2018 - 2019 ▾</div>
+        </div>
+
+        <div class="scorers">
+          <div class="scorer" style="--tile:#22c55e; --tileBg:#dcfce7;">
+            <div class="head">
+              <img src="https://i.pravatar.cc/56?img=1" alt="" />
+              <div>
+                <div class="name">Jane Cooper</div>
+                <div class="school">St. Javidar School</div>
+              </div>
+            </div>
+            <div class="percent">99.99%</div>
+            <div class="rank">1st</div>
+          </div>
+
+          <div class="scorer" style="--tile:#5b4bb2; --tileBg:#ede9fe;">
+            <div class="head">
+              <img src="https://i.pravatar.cc/56?img=2" alt="" />
+              <div>
+                <div class="name">Eleanor Pena</div>
+                <div class="school">Polar School</div>
+              </div>
+            </div>
+            <div class="percent">99.76%</div>
+            <div class="rank">2nd</div>
+          </div>
+
+          <div class="scorer" style="--tile:#f4c21f; --tileBg:#fef3c7;">
+            <div class="head">
+              <img src="https://i.pravatar.cc/56?img=3" alt="" />
+              <div>
+                <div class="name">Devon Lane</div>
+                <div class="school">Polar School</div>
+              </div>
+            </div>
+            <div class="percent">99.50%</div>
+            <div class="rank">3rd</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

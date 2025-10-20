@@ -1,0 +1,331 @@
+/* You can add global styles to this file, and also import other style files */
+@import '~ng-zorro-antd/ng-zorro-antd.min.css';
+
+:root .lpx-brand-logo {
+  --lpx-logo: url('/assets/images/logo/logo-light.svg');
+  --lpx-logo-icon: url('/assets/images/logo/icon.svg');
+}
+
+:root {
+  --lpx-theme-light-bg: url('/assets/images/login/login-bg-img-light.svg');
+  --lpx-theme-dim-bg: url('/assets/images/login/login-bg-img-dim.svg');
+  --lpx-theme-dark-bg: url('/assets/images/login/login-bg-img-dark.svg');
+  --bg: #f3f4f6;           /* light gray background */
+  --card: #ffffff;         /* card surface */
+  --text: #0f172a;         /* slate-900 */
+  --muted: #6b7280;        /* gray-500 */
+  --border: #e5e7eb;       /* gray-200 */
+  
+  /* Accent brand colors (from screenshot) */
+  --accent-purple: #5a3ba9;   /* tiles + bars */
+  --accent-yellow: #f4c21f;   /* tiles + bars */
+  --accent-green:  #27c15e;   /* success/tiles */
+  --accent-emerald:#34d399;   /* calendar range fill */
+  --accent-emerald-200:#a7f3d0;
+  --accent-emerald-700:#047857;
+
+  /* Others used in UI */
+  --purple-100: #ede9fe;
+  --yellow-100: #fef3c7;
+  --green-100:  #dcfce7;
+
+  --radius: 16px;
+  --shadow-1: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.06);
+  --shadow-2: 0 1px 2px rgba(0,0,0,.05), 0 6px 16px rgba(0,0,0,.08);
+
+  --tile-icon-size: 36px;
+
+  .abp-logo {
+    background-repeat: no-repeat;
+  }
+
+  .abp-support {
+    width: 178px;
+    height: 30px;
+    background-image: url('/assets/images/getting-started/abp-support.svg');
+  }
+
+  .abp-community {
+    width: 215px;
+    height: 30px;
+    background-image: url('/assets/images/getting-started/abp-community.svg');
+  }
+
+  .abp-blog {
+    width: 142px;
+    height: 30px;
+    background-image: url('/assets/images/getting-started/abp-blog.svg');
+  }
+
+  .logo-x {
+    width: 20px;
+    height: 20px;
+    background-image: url('/assets/images/getting-started/x.svg');
+  }
+
+  .school-dashboard {
+  padding: 20px;
+  display: grid;
+  gap: 20px;
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .kpi-tile {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    align-items: center;
+    gap: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-1);
+    padding: 16px 18px;
+
+    .kpi-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: var(--tile-icon-size);
+    }
+    .kpi-meta {
+      .kpi-label {
+        display: block;
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 4px;
+      }
+      .kpi-value {
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: .3px;
+      }
+    }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-2);
+    padding: 16px 16px 18px;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+
+    h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+    .hint { color: var(--muted); font-size: 12px; }
+    .nav-arrows {
+      display: flex; align-items: center; gap: 10px;
+      button {
+        border: 1px solid var(--border);
+        background: var(--card);
+        border-radius: 10px;
+        width: 32px; height: 32px;
+        cursor: pointer;
+      }
+      .month-title { font-weight: 600; }
+    }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 999px;
+      font-size: 13px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+  }
+
+  /* Calendar */
+  .calendar {
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+      span { text-align: center; font-weight: 600; color: var(--muted); font-size: 13px; }
+    }
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .day {
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .05s ease;
+      &:hover { transform: translateY(-1px); }
+      &.muted { color: var(--muted); }
+
+      /* Dot (green) */
+      &.is-dot {
+        position: relative;
+        &::after {
+          content: "";
+          position: absolute;
+          left: 50%; bottom: 6px; transform: translateX(-50%);
+          width: 8px; height: 8px; border-radius: 999px;
+          background: var(--accent-green);
+        }
+      }
+
+      /* Gold single highlight */
+      &.is-gold {
+        background: var(--yellow-100);
+        border-color: #f6d265;
+        color: #a16207;
+      }
+
+      /* Range highlight (emerald) */
+      &.is-range,
+      &.is-range-start,
+      &.is-range-end {
+        background: var(--accent-emerald);
+        border-color: var(--accent-emerald-700);
+        color: #064e3b;
+      }
+      &.is-range-start { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
+      &.is-range-end   { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+    }
+  }
+
+  /* News list */
+  .news-item {
+    padding: 8px 4px;
+    h4 { margin: 0 0 4px; font-size: 15px; }
+    .date { color: var(--muted); font-size: 12px; display: inline-block; margin-bottom: 6px; }
+    p { margin: 0; color: #374151; font-size: 13px; line-height: 1.5; }
+  }
+  .divider { height: 1px; background: var(--border); margin: 12px 0; }
+
+  /* Legend + chart */
+  .legend {
+    display: flex; gap: 18px; list-style: none; padding: 0; margin: 0 0 10px;
+    li { font-size: 13px; color: #374151; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 12px; height: 12px; border-radius: 999px; display: inline-block; }
+  }
+  .bar-chart {
+    height: 180px;
+    background: linear-gradient(to top, #fafafa, #fff);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: space-evenly;
+    align-items: end;
+    padding: 18px 12px;
+    gap: 22px;
+
+    .bar {
+      width: 54px;
+      border-radius: 10px 10px 4px 4px;
+      &.purple { background: var(--accent-purple); }
+      &.yellow { background: var(--accent-yellow); }
+      &.green  { background: var(--accent-green); }
+    }
+  }
+
+  /* Scorers */
+  .scorers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .scorer {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: var(--shadow-1);
+    background: var(--tileBg);
+    color: #0b0f11;
+
+    .head {
+      display: flex; gap: 12px; align-items: center; margin-bottom: 10px;
+      img { width: 48px; height: 48px; border-radius: 999px; object-fit: cover; }
+      .name { font-weight: 700; }
+      .school { font-size: 12px; color: #111827; opacity: .75; }
+    }
+    .percent {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: .3px;
+      margin: 4px 0 8px;
+    }
+    .rank {
+      width: 100%;
+      text-align: center;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 8px 0;
+      background: #ffffff80;
+      border: 1px solid #ffffffaa;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 900px) {
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .scorers { grid-template-columns: 1fr; }
+  }
+}
+
+
+hr {
+  border: 0;
+  border-top: 2px solid var(--accent-purple);
+}
+
+// .custom-toolbar-row nz-select {
+//   min-width: 200px;
+// }
+
+.form-control {
+  border-radius: 0.2rem !important;
+}
+
+.custom-toolbar-row {
+  display: flex;
+  justify-content: end;
+}
+
+.custom-toolbar-row nz-select {
+  min-width: 200px;
+}
+
+.cdk-overlay-container{
+  z-index: 10600 !important;
+}
+
+
+.ant-select {
+  width: 100%;
+}
+
+}
